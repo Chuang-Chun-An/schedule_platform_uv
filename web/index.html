@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工程時程資訊平台</title><script>
+// Keep recovery independent of app.js and preserve the original deep link.
+(() => {
+  const failed = new Set();
+  window.addEventListener('error', event => {
+    const el = event.target;
+    if (el.tagName === 'SCRIPT' && el.src) failed.add(el.src);
+    if (el.tagName === 'LINK' && el.rel === 'stylesheet') failed.add(el.href);
+  }, true);
+  document.addEventListener('DOMContentLoaded', event => {
+    if (!failed.size && window.ScheduleApp) return;
+    event.stopImmediatePropagation();
+    const warning = document.getElementById('startup-error');
+    warning.hidden = false;
+    const retry = warning.querySelector('button');
+    retry.onclick = () => location.reload();
+    retry.focus();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/app.css"><script defer src="/schedule-reading.js"></script><script defer src="/saved-layouts.js"></script><link rel="stylesheet" href="/schedule-export.css"><script defer src="/schedule-export.js"></script><script defer src="/integrated.js"></script><script defer src="/app.js"></script><link rel="stylesheet" href="/print.css"><link rel="stylesheet" href="/board.css"><script defer src="/risk.js"></script><script defer src="/history-range.js"></script><script defer src="/board.js"></script><script defer src="/print.js"></script><script defer src="/dashboard.js"></script><script defer src="/portfolio-view.js"></script><script defer src="/project-overview.js"></script><script defer src="/schedule-window.js"></script><script defer src="/compact-plan.js"></script><script defer src="/schedule-path-panel.js"></script><script defer src="/activity-details.js"></script><script defer src="/schedule-view.js"></script><script defer src="/extensions.js"></script><script defer src="/onboarding.js"></script><script defer src="/administration.js"></script><script defer src="/site-month.js"></script><link rel="stylesheet" href="/site-month.css"><link rel="stylesheet" href="/review.css"><script defer src="/focus.js"></script>
+<link rel="stylesheet" href="/review-ui.css"><script defer src="/event-review.js"></script>
+<script defer src="/xlsx.js"></script><script defer src="/construction-sheet.js"></script><script defer src="/construction.js"></script>
+<link rel="stylesheet" href="/time-path.css"><script defer src="/time-path-view.js"></script><script defer src="/time-path.js"></script>
+<link rel="stylesheet" href="/schedule-facets.css"><link rel="stylesheet" href="/activity-details.css"><script defer src="/schedule-facets.js"></script>
+<script defer src="/demo-export.js"></script></head>
+<body>
+<template id="construction-style"><link rel="stylesheet" href="/construction.css"></template>
+<template id="construction-body">
+<header id="top"></header><main>
+<div id="heading"></div><div id="detail"></div><section class="board">
+<div id="tools"></div><div id="formula"></div>
+<div id="area" tabindex="0" aria-label="施工工作表"><div id="grid"></div><div id="split" title="拖曳調整甘特圖寬度"></div><div id="timeline"></div></div>
+<div id="foot"></div></section></main>
+<dialog id="pop"></dialog><div id="context" hidden></div><div id="toast" role="status" hidden></div>
+</template>
+<template id="eot-style"><link rel="stylesheet" href="/eot.css"></template>
+<aside class="sidebar">
+  <button id="sidebar-toggle" type="button" aria-controls="navigation" aria-expanded="true" aria-label="收合側邊欄" title="收合側邊欄"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.75" y="2.5" width="16.5" height="15" rx="2"/><path d="M7 3v14m7-10-3 3 3 3"/></svg></button>
+  <a class="brand" href="/">S<span>工程時程<small>SCHEDULE WORKSPACE</small></span></a>
+  <nav id="navigation" aria-label="主要功能"></nav>
+  <div class="sidebar-note"><i></i> Excel／XER 展示原型<p>以獨立基準為基準，保存月版、事件與展延案件。</p></div><footer>工程時程資訊平台 <b>LOCAL</b></footer>
+</aside>
+<div class="workspace"><header class="topbar"><div class="breadcrumb">工程時程 <span>/</span> <b id="breadcrumb">專案總覽</b></div><div class="top-tools"><label id="project-label" for="workspace-project">工程</label><select id="workspace-project" aria-label="工程"></select><details id="history-picker" class="history-picker"><summary>歷史查閱</summary><div class="history-controls"><label for="month">資料月份</label><select id="month" aria-label="資料月份"></select><div id="history-versions" hidden><label for="history-version">保存版本</label><select id="history-version"></select></div></div></details><label for="role">展示身份</label><select id="role" aria-label="展示身份"><option value="viewer">查詢者</option><option value="scheduler">時程管理</option><option value="admin">平台管理</option></select></div></header><div id="notice" role="status" hidden></div><section id="context-header" aria-label="資料範圍與Snapshot"></section><main id="content"><div id="startup-error" class="error" role="alert" hidden>頁面檔案未完整載入。請確認本機服務仍在執行，再重試。<p><button class="btn" type="button">重新載入頁面</button></p></div></main><footer class="footnote">Excel／XER 本機應用・展示身份可自行切換　／　來源檔日期不等於已驗證 P6 Data Date　／　獨立基準，日期差採日曆天</footer></div>
+<div id="backdrop" hidden><section id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1"></section></div>
+</body></html>

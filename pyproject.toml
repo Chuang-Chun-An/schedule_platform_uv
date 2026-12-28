@@ -1,0 +1,9 @@
+[project]
+name = "schedule-platform-uv"
+version = "0.2.0"
+description = "Local schedule management, history analysis and extension planning platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5,<4",
+]

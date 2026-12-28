@@ -1,0 +1,34 @@
+#content[data-view="time-path"]{padding:14px 20px;max-width:none}
+.workspace:has(.tp) #context-header{display:none}
+.tp-head,.tp-tools,.tp-alert,.tp-under{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.tp-head,.tp-under{justify-content:space-between}
+.tp-head{margin-bottom:12px}
+.tp h1{font-size:23px;color:#19384b;margin:0 0 3px;font-weight:750;letter-spacing:.03em}
+.tp h1 small{font-size:16px;color:#117567;letter-spacing:.04em}
+.tp-sub{color:#627482;font-size:13px}
+.tp-board{overflow:hidden;border:1px solid #d6e2e7;border-radius:10px;background:white;box-shadow:0 2px 5px #1a4c5510}
+.tp-board iframe{display:block;width:100%;border:0;height:695px}
+.tp-under{padding:10px 0}
+.tp button:where(:not([data-mode])),.tp select{color:#1f3d51;background:white;border:1px solid #c8d7df;border-radius:6px;padding:7px 10px;font-size:14px;font-weight:600;min-height:33px}
+.tp button.tp-green{background:#087566;color:white;border-color:#087566}
+.tp button:where(:not([data-mode])):hover{border-color:#007166;box-shadow:0 1px 4px #17535224}
+.tp dialog{width:min(780px,95vw);max-height:84vh;overflow:auto;padding:22px;color:#16354a;border:none;border-radius:14px}
+.tp dialog::backdrop{background:#13384e63}
+.tp dialog h2{margin:6px 0}
+.tp dialog p{line-height:1.6;overflow-wrap:anywhere}
+.tp dialog details{margin:12px 0;border-bottom:1px solid #e0e8eb;padding:7px 0}
+.tp dialog summary{cursor:pointer;font-weight:bold}
+.tp dialog small{color:#667b8b}
+.tp-stat,.tp-alert{background:#e3f2ee;padding:12px;border-radius:6px;margin:9px 0;color:#185749}
+.tp-alert button:first-of-type{margin-left:auto}
+@media(max-width:850px){#content[data-view="time-path"]{padding:12px 8px}}
+#tp-reading .mode-buttons{display:flex;flex-wrap:wrap}
+
+.construction-tabs{display:flex;gap:6px;margin-bottom:10px}
+.construction-tabs .btn[aria-pressed=true]{background:#086f69;border-color:#086f69;color:white}
+.workspace:has(#construction-frame) #context-header{display:none}
+#construction-frame{width:100%;height:calc(100dvh - 148px);min-height:610px;display:block;border:0;background:white}
+
+.tp-empty{text-align:center;padding:clamp(40px,10vh,100px) 18px;color:#19384b}
+.tp-empty strong{font-size:18px}
+.tp-empty p{margin:10px 0 0;color:#506880;line-height:1.65}

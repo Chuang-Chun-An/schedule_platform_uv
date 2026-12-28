@@ -1,0 +1,20 @@
+{
+  "activities": [
+    {"id":"A","name":"支撐施工","wbs":"05.1","status":"Not Started","start":"2026-11-30","finish":"2026-12-27"},
+    {"id":"B","name":"支撐別支線","wbs":"05.10","status":"Not Started","start":"2026-11-30","finish":"2026-12-27"},
+    {"id":"C","name":"支撐邊界點","wbs":"05.1.2","status":"Not Started","start":null,"finish":"2026-11-01"},
+    {"id":"D","name":"支撐未知日期","wbs":"05.1","status":"Not Started","start":null,"finish":null},
+    {"id":"E","name":"支撐結束邊界","wbs":"05.1","status":"In Progress","start":"2027-01-31","finish":"2027-02-02"},
+    {"id":"F","name":"其他完成項目","wbs":"05.1","status":"Completed","start":"2026-10-01","finish":"2026-10-31"},
+    {"id":"G","name":"支撐起點","wbs":"05.1","status":"Not Started","start":"2027-01-31","finish":null},
+    {"id":"H","name":"支撐日期逆序","wbs":"05.1","status":"Not Started","start":"2027-01-31","finish":"2026-10-01"}
+  ],
+  "cases": [
+    {"query":{"wbs":"05.1","start":"2026-11-01","end":"2027-01-31"},"ids":["A","C","E","G"]},
+    {"query":{"wbs":"05.1","status":"Not Started","start":"2026-11-01","end":"2027-01-31","keyword":"支撐"},"ids":["A","C","G"]},
+    {"query":{"wbs":"05.1"},"ids":["A","C","D","E","F","G","H"]},
+    {"query":{"keyword":" b "},"ids":["B"]},
+    {"query":{"start":"2026-11-01","end":"2026-11-01"},"ids":["C"]},
+    {"query":{"keyword":"不存在"},"ids":[]}
+  ]
+}

@@ -1,0 +1,40 @@
+#management-print{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ html:has(#management-print),body:has(#management-print){margin:0!important;padding:0!important;background:white!important;height:auto!important;overflow:visible!important;display:block!important;min-width:0!important}
+ body:has(#management-print)>:not(#management-print){display:none!important}
+ #management-print{display:block;color:#19384b;font:9pt/1.35 "Segoe UI","Microsoft JhengHei",sans-serif;print-color-adjust:exact}
+ #management-print article{height:188mm;break-after:page;position:relative}
+ #management-print article:last-child{break-after:auto}
+ #management-print header,#management-print footer{display:flex;align-items:center;justify-content:space-between}
+ #management-print header{height:12mm;border-bottom:2px solid #087971;font-size:10pt}
+ #management-print header b{font-size:17pt}
+ #management-print .notice-line{height:9mm;padding-top:1mm;color:#835224}
+ #management-print main{display:block;margin:0;padding:0;width:auto;overflow:visible;min-height:0}
+ #management-print .front main{display:grid;grid-template-rows:29mm 69mm 55mm;gap:3mm}
+ #management-print .paper-row,#management-print .band{display:grid;grid-template-columns:59fr 41fr;min-height:0;gap:3mm}
+ #management-print .paper-a1 .paper-row:first-of-type{grid-template-columns:46fr 54fr}
+ #management-print .a1-band{grid-template-columns:24fr 38fr 38fr}
+ #management-print .a2-band{grid-template-columns:23fr 15fr 13fr 13fr 13fr 11fr 12fr;gap:0}
+ #management-print .band>div{display:flex;flex-direction:column;justify-content:center;gap:1mm;padding:0 2mm}
+ #management-print .band>div+div{border-left:1px solid #bccfd6}
+ #management-print .band strong{font-size:17pt;line-height:1.1}
+ #management-print .a1-band strong,#management-print .primary strong{font-size:21pt}
+ #management-print .a2-band .lead strong,#management-print .a2-band .long strong{font-size:13pt}
+ #management-print .band em,#management-print .band small{font-size:8pt;font-style:normal}
+ #management-print .ranked{display:flex;align-items:center;justify-content:space-between}
+ #management-print .paper-row section,#management-print .band{border:1px solid #cbdbde;border-radius:2mm;min-height:0;min-width:0}
+ #management-print .paper-row section{display:flex;flex-direction:column;padding:1.7mm 2.5mm}
+ #management-print h2{font-size:10.5pt;margin:0 0 1mm}
+ #management-print svg{width:100%;min-height:0;flex:1 1 0;font-size:14px}
+ #management-print table{width:100%;min-width:0;border-collapse:collapse;font-size:8pt;line-height:1.3}
+ #management-print :is(td,th){text-align:right;padding:1.1mm .7mm;height:auto;border-bottom:1px solid #dee7eb;white-space:normal;position:static;color:#18384a}
+ #management-print :is(td,th):first-child{text-align:left}
+ #management-print th{background:#edf3f4}
+ #management-print .appendix table{font-size:9pt;overflow-wrap:anywhere}
+ #management-print .appendix :is(td,th){padding:1.8mm 1mm}
+ #management-print .chart-key{font-size:8pt}
+ #management-print footer{position:absolute;bottom:0;width:100%;padding-top:1mm;border-top:1px solid #b9cbcd;font-size:8pt;color:#415f71}
+}
+
+@media print{#management-print .paper-row table+table{margin-top:2mm}}

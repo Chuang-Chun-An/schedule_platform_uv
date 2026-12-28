@@ -1,0 +1,106 @@
+/* A5 shares the time-path colour and selection conventions. */
+#a5-topic{color:#086d66;border-color:#93c8bf;background:#f2faf8;font-weight:600;padding-inline:12px}
+#a5-topic[aria-expanded=true]{color:#fff;background:#086d66}
+#a5-focusInfo{color:#233d54;font-size:13px;line-height:1.5}
+#a5-focusInfo:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#a5-focusInfo button{margin:0;min-height:28px;font:inherit;line-height:1.3;padding:4px 9px;cursor:pointer;color:#294960;background:#fff;border:1px solid #c8d7de;border-radius:5px}
+#a5-focusInfo button:hover{background:#f1f7f8;border-color:#73a8ae}
+#a5-focusInfo [data-reset=glow]{color:#6a4300;background:#fff0ac;border-color:#dfac31}
+#a5-focusInfo small{color:#526879;font-size:12px}
+#a5-focusInfo{gap:6px 10px;margin:5px 12px}
+#a5-focusInfo button{max-width:min(100%,425px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a5-focusInfo button[aria-pressed=true]{color:white;background:#1765a1}
+#a5-focusInfo [data-detail]{color:#06665c;background:#edf8f5;font-weight:600}
+#a5-inspect article{display:grid;gap:4px;border-bottom:1px solid #dbe7eb;padding:10px 0}
+#a5-inspect button{text-align:left}
+#a5-inspect small{color:#526879}
+.compact-plan .sheet{position:relative}
+.compact-plan .sheet .a5-relations{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.compact-plan .gantt tr.is-glow td{background:#fff5c9}
+.compact-plan .gantt tr.is-glow td:first-child{box-shadow:inset 4px 0 #ca8700}
+.compact-plan .gantt .is-glow .nowBar{outline:2px solid #cb8000;outline-offset:1px}
+
+.compact-plan .gantt .is-context .taskBar{opacity:.42}
+.compact-plan .gantt tr.is-glow:hover td,.compact-plan .gantt tr.is-glow.chosen td{background:#ffe499}
+
+/* The settings controls stay reachable even in a short drawer. */
+#prefs{display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - 116px);min-height:0}
+#prefs .pref-tabs,#prefs .pref-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#prefs .pref-tabs{border-bottom:1px solid #cfdfdf}
+#prefs .pref-tabs button{background:white;color:#385466;border:0;border-bottom:3px solid transparent;padding:10px;cursor:pointer}
+#prefs .pref-tabs [aria-pressed=true]{color:#006f66;border-color:currentColor;font-weight:700}
+#prefs section{overflow:auto;padding:3px 6px 6px 2px;min-height:0}
+#prefs [hidden]{display:none!important}
+#prefs .pref-list>div{display:grid;grid-template-columns:18px 1fr 82px 34px 34px;gap:6px;align-items:center;padding:6px;border-bottom:1px solid #e5eded}
+#prefs [draggable] span{cursor:grab;color:#67828a}
+#prefs [data-step]{border:1px solid #cfdfdf;background:white;border-radius:5px;color:#154961;cursor:pointer;height:32px}
+#prefs [data-step]:hover{background:#e5f7f4}
+#prefs input[type=number]{width:100%;min-width:0;height:34px}
+#prefs .pref-list label{display:flex;align-items:center;gap:9px}
+#prefs .line{margin-block:10px}
+#prefs .pref-actions{padding:12px 0 4px;border-top:1px solid #cfdfdf}
+#prefs #defaults{margin-right:auto}
+#prefs p{font-size:14px;color:#536d7d}
+@media(max-width:540px){#prefs .pref-list>div{grid-template-columns:12px 1fr 60px 28px 28px;gap:3px}}
+
+#prefs .scheme-select{display:flex;align-items:center;gap:12px;font-weight:650;flex-wrap:wrap}
+#prefs .scheme-select small{font-weight:400;color:#526c7b}
+#prefs .scheme-select select{min-width:136px}
+#prefs .tone-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;align-items:center;gap:8px;margin:4px 0}
+#prefs .tone-title{color:#496073;font-size:13px;text-align:center}
+#prefs .tone-title span:first-child{text-align:left}
+#prefs .tone-sample{padding:10px 6px;font-size:14px;line-height:20px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:3px}
+#prefs .tone-row input[type=color]{width:100%;height:38px;margin:0;padding:2px 4px;background:#fff}
+#prefs .bar-tone{grid-template-columns:minmax(0,1fr) 34% 52px;padding:5px 0;border-bottom:1px solid #dfebeb}
+#prefs .tone-track{display:flex;align-items:center;justify-content:center}
+#prefs .tone-track i,.a5-footer .palette-legend i,.compact-plan .taskRow .taskBar{box-shadow:inset 0 0 0 1px #102128aa}
+#prefs .tone-track i{display:block;width:84%;height:12px}
+#prefs .tone-track .tone-base{height:6px}
+#prefs .tone-track .tone-summary{clip-path:polygon(0 0,100% 0,100% 100%,94% 44%,6% 44%,0 100%)}
+.a5-footer .palette-legend{display:flex;gap:10px;flex-wrap:wrap}
+.a5-footer .palette-legend span{display:inline-flex;align-items:center;gap:4px}
+.a5-footer .palette-legend i{width:15px;height:8px}
+#prefs .tone-track .tone-milestone,.a5-footer .palette-legend .tone-milestone{width:9px;height:9px;transform:rotate(45deg)}
+.compact-plan .gantt .groupRow .bandCell button{color:var(--inkBand)}
+.compact-plan .groupRow .taskBar{filter:drop-shadow(0 0 1px #fff)}
+
+/* WBS font choices follow the same style in preview and table. */
+#prefs #wbsTones .tone-row{grid-template-columns:minmax(125px,1fr) 110px 63px 34px 46px 46px;gap:5px}
+#prefs #wbsTones select{width:100%;min-width:0;font:13px "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px;height:32px}
+#prefs #wbsTones input[type=checkbox]{justify-self:center;accent-color:#00796e}
+#prefs #wbsTones .tone-sample,.compact-plan .gantt .groupTitle .nameGroup{
+ font-family:var(--band-face);font-size:var(--band-size);font-weight:var(--band-weight);line-height:1.16
+}
+#prefs #wbsTones .tone-sample{padding-block:6px}
+#prefs #wbsTones .tone-row input[type=color]{height:32px}
+@media(max-width:600px){
+ #prefs #wbsTones .tone-row{grid-template-columns:minmax(76px,1fr) 56px 32px 40px 40px;margin-top:10px}
+ #prefs #wbsTones .tone-sample,#prefs #wbsTones .tone-title span:first-child{grid-column:1/-1}
+ #prefs #wbsTones .tone-title span:first-child{display:none}
+}
+.compact-plan .gantt[data-style=classic]{
+ --height:18px;font:8pt/1.15 "MS Sans Serif","Microsoft Sans Serif",Arial,PMingLiU,"Microsoft JhengHei",sans-serif;color:#000
+}
+.compact-plan .roomy .gantt[data-style=classic]{--height:32px}
+.compact-plan .gantt[data-style=classic] .c1{font-family:inherit}
+.compact-plan .gantt[data-style=classic] th{background:#f1f1f1;color:#111;font-weight:400;border-color:#bbb}
+.compact-plan .gantt[data-style=classic] td{border-color:#d4d4d4}
+.compact-plan .gantt[data-style=classic] .taskRow :is(.c3,.c4,.c5){color:inherit}
+.compact-plan .gantt[data-style=classic] .groupCount{font:inherit;opacity:1}
+.compact-plan .gantt[data-style=classic] .groupRow .gCell{background:#fff}
+.compact-plan .gantt[data-style=classic] .groupRow .taskBar{filter:none}
+.compact-plan .gantt[data-style=classic] .rails i{width:7px}
+.compact-plan .gantt[data-style=classic] .foldMark{width:11px;height:11px;font:11px/1 Arial;margin:0 4px;border-radius:0}
+.compact-plan .gantt[data-style=classic] .taskRow .taskBar{border-radius:0}
+.compact-plan .gantt[data-style=classic] .taskRow .taskBar::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #000}
+.compact-plan .gantt[data-style=classic] .taskRow .nowBar{top:9%;height:46%}
+.compact-plan .gantt[data-style=classic] .taskRow .baseBar{top:68%;height:23%}
+.compact-plan .gantt[data-style=classic] .taskRow .diamond{height:6px;top:12%}
+.compact-plan .gantt[data-style=classic] .taskRow .baseBar.diamond{height:5px;width:5px!important;top:64%}
+.compact-plan .gantt[data-style=classic] .groupRow .nowBar{height:8px;top:calc(50% - 4px)}
+
+.a5-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:3px 10px;color:#53697c;font-size:14px}
+.a5-footer:empty{display:none}
+.compact-plan .sheet{overflow-anchor:none}
+.compact-plan .gantt .virtual-gap td{padding:0;border:0;line-height:0}
+.compact-plan .gantt .bandCell .groupTitle,.compact-plan .gantt .bandCell .groupTitle button{height:calc(var(--height) - 1px)}
